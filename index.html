@@ -36,6 +36,7 @@
           <a href="#cli">CLI</a>
           <a href="#quality">Quality</a>
           <a href="#roadmap">Roadmap</a>
+          <a href="https://github.com/lingomux/lingomux/releases/tag/v0.1.0a1">Release</a>
           <a class="nav-org-link" href="https://github.com/lingomux">Organization</a>
         </nav>
         <a class="header-link" href="https://github.com/lingomux">Organization</a>
@@ -45,14 +46,14 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="status-chip"><span></span> Pre-alpha, active development snapshot</div>
+          <div class="status-chip"><span></span> Public alpha v0.1.0a1</div>
           <h1 id="hero-title">The missing subtitle, added as a real track.</h1>
           <p class="hero-lede">LingoMux can start from embedded text, local speech recognition, a permitted provider match, or bitmap subtitle OCR. It translates with scene context, packages the result, and checks the finished media. Persian is the first target profile.</p>
           <div class="actions">
-            <a class="button button-primary" href="#quick-start">Explore the current path</a>
-            <a class="button button-secondary" href="#roadmap">View project status</a>
+            <a class="button button-primary" href="#install">Install v0.1.0a1</a>
+            <a class="button button-secondary" href="#quick-start">Explore commands</a>
           </div>
-          <p class="hero-note">Local media stays local. Provider calls require explicit consent. The source and issue tracker are public during pre-alpha development.</p>
+          <p class="hero-note">Local media stays local. Provider calls require explicit consent. The source, release assets, and issue tracker are public.</p>
         </div>
 
         <div class="hero-demo" aria-label="LingoMux command result">
@@ -81,6 +82,34 @@
         <div><strong>Copy</strong><span>original video and audio streams</span></div>
         <div><strong>BCP 47</strong><span>language tags in the document model</span></div>
         <div><strong>Local first</strong><span>no analytics or hosted provider by default</span></div>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Public alpha</p>
+            <h2 id="install-title">Install the published command.</h2>
+          </div>
+          <p>The release wheel runs as an isolated command-line tool. Python 3.11 or later, uv, FFmpeg, and ffprobe are required.</p>
+        </div>
+
+        <div class="command-workbench">
+          <div class="command-panel">
+            <div class="command-copy">
+              <p class="eyebrow">v0.1.0a1</p>
+              <h3>Install once, then use <code>lingomux</code> directly.</h3>
+              <p>The same command works in CMD, PowerShell, and POSIX shells. Optional speech, translation, and OCR engines stay local and are installed separately.</p>
+              <div class="actions">
+                <a class="button button-secondary" href="https://github.com/lingomux/lingomux/releases/tag/v0.1.0a1">Release notes and checksums</a>
+              </div>
+            </div>
+            <div class="code-shell">
+              <button class="copy-button" type="button" data-copy-target="code-install">Copy</button>
+              <pre id="code-install"><code>uv tool install "https://github.com/lingomux/lingomux/releases/download/v0.1.0a1/lingomux-0.1.0a1-py3-none-any.whl"
+lingomux doctor</code></pre>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="section" id="workflow" aria-labelledby="workflow-title">
@@ -473,7 +502,7 @@
         <ol class="roadmap-list">
           <li class="current"><span>Now</span><div><h3>Multiple source paths</h3><p>Embedded text, local speech recognition, opt-in provider search, bitmap OCR, mobile control, contextual translation, review, packaging, verification, and job records.</p></div></li>
           <li><span>Next</span><div><h3>Evidence and recovery</h3><p>Word anchors, piecewise synchronization, resumable stages, OCR image review, cue locks, and saved approvals.</p></div></li>
-          <li><span>Later</span><div><h3>Benchmarks and distribution</h3><p>Licensed language benchmarks, player rendering results, performance tracking, public releases, and easier installation.</p></div></li>
+          <li><span>Later</span><div><h3>Benchmarks and distribution</h3><p>Licensed language benchmarks, player rendering results, performance tracking, trusted PyPI publishing, and more platform coverage.</p></div></li>
         </ol>
       </section>
 
@@ -495,11 +524,12 @@
 
       <section class="section cta-section" aria-labelledby="cta-title">
         <div class="cta-panel">
-          <p class="eyebrow">Public pre-alpha</p>
-          <h2 id="cta-title">Read the source. Try the current snapshot.</h2>
+          <p class="eyebrow">Public alpha v0.1.0a1</p>
+          <h2 id="cta-title">Read the source. Try the published alpha.</h2>
           <p>The implementation, tests, examples, issue tracker, and design records are public. Keep source media backups and review generated subtitles before publication.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://github.com/lingomux/lingomux">View the source</a>
+            <a class="button button-primary" href="https://github.com/lingomux/lingomux/releases/tag/v0.1.0a1">Open the release</a>
+            <a class="button button-secondary" href="https://github.com/lingomux/lingomux">View the source</a>
             <a class="button button-secondary" href="https://github.com/lingomux/.github/blob/main/CONTRIBUTING.md">Read the contribution guide</a>
           </div>
         </div>
@@ -516,6 +546,7 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/lingomux/lingomux">Source</a>
+        <a href="https://github.com/lingomux/lingomux/releases/tag/v0.1.0a1">Release</a>
         <a href="https://github.com/lingomux">Organization</a>
         <a href="#roadmap">Project status</a>
         <a href="#mobile">Mobile control</a>

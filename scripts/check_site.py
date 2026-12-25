@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 HTML_FILES = (ROOT / "index.html", ROOT / "404.html")
 TEXT_FILES = (*HTML_FILES, ROOT / "assets" / "styles.css", ROOT / "assets" / "site.js")
 BROKEN_TEXT_MARKERS = ("Â", "Ã", "â", "Ø", "Ù", "Ú", "Û", "\ufffd")
+PUBLIC_RELEASE = "v0.1.0a1"
+PUBLIC_RELEASE_URL = f"https://github.com/lingomux/lingomux/releases/tag/{PUBLIC_RELEASE}"
 
 
 class SiteParser(HTMLParser):
@@ -37,6 +39,9 @@ def main() -> None:
     for path in (ROOT / "assets").iterdir():
         if path.is_file() and path.stat().st_size == 0:
             raise RuntimeError(f"Empty site asset: {path.relative_to(ROOT)}")
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    if PUBLIC_RELEASE not in home or PUBLIC_RELEASE_URL not in home:
+        raise RuntimeError("Homepage release link is missing or out of date")
     print("Site check passed")
 
 
