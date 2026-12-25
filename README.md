@@ -2,11 +2,10 @@
 
 This repository contains the public website for the [LingoMux organization](https://github.com/lingomux).
 
-The implementation repository is private during pre-alpha development. The website describes
-the current command surface, its external requirements, and known limits without presenting the
-private source as publicly available.
+The implementation repository is public during pre-alpha development. The website describes the
+current command surface, external requirements, known limits, source code, and contribution path.
 
-The site uses plain HTML and CSS. A small script handles mobile navigation and command controls. It has no runtime dependencies, analytics, or external font requests. The social card is stored with the site assets. The Studio and phone-control sections reflect the local interfaces shipped in the private implementation repository. Acquisition examples cover hash-first provider matching, checked ZIP members, and optional audio synchronization.
+The site uses plain HTML and CSS. A small script handles mobile navigation and command controls. It has no runtime dependencies, analytics, or external font requests. The social card PNG is rendered from the editable SVG stored beside it. The Studio and phone-control sections reflect the local interfaces shipped in the public implementation repository. Acquisition examples cover hash-first provider matching, checked ZIP members, and optional audio synchronization.
 
 ## Local preview
 

@@ -11,8 +11,8 @@
     <meta property="og:url" content="https://lingomux.github.io/">
     <meta property="og:image" content="https://lingomux.github.io/assets/lingomux-social.png">
     <meta property="og:image:alt" content="LingoMux, selectable translated subtitles">
-    <meta property="og:image:width" content="1730">
-    <meta property="og:image:height" content="909">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <title>LingoMux | Selectable translated subtitles</title>
     <link rel="canonical" href="https://lingomux.github.io/">
@@ -52,7 +52,7 @@
             <a class="button button-primary" href="#quick-start">Explore the current path</a>
             <a class="button button-secondary" href="#roadmap">View project status</a>
           </div>
-          <p class="hero-note">Local media stays local. Provider calls require explicit consent. Source access is private during pre-alpha development.</p>
+          <p class="hero-note">Local media stays local. Provider calls require explicit consent. The source and issue tracker are public during pre-alpha development.</p>
         </div>
 
         <div class="hero-demo" aria-label="LingoMux command result">
@@ -77,7 +77,7 @@
       </section>
 
       <section class="proof-strip" aria-label="Current project facts">
-        <div><strong>28</strong><span>CLI commands in the current snapshot</span></div>
+        <div><strong>33</strong><span>CLI commands in the current snapshot</span></div>
         <div><strong>Copy</strong><span>original video and audio streams</span></div>
         <div><strong>BCP 47</strong><span>language tags in the document model</span></div>
         <div><strong>Local first</strong><span>no analytics or hosted provider by default</span></div>
@@ -366,7 +366,7 @@
             <thead><tr><th>Capability</th><th>Today</th><th>Requirement or limit</th></tr></thead>
             <tbody>
               <tr><th>Subtitle source</th><td><span class="scope-state available">Available</span> Embedded text, supplied SRT, speech recognition, OpenSubtitles, or bitmap OCR</td><td>Installed model or OCR tools; provider access needs a user API key</td></tr>
-              <tr><th>Translation</th><td><span class="scope-state available">Available</span> Scene-batched Ollama adapter with glossary input</td><td>Installed Ollama model and explicit provider consent</td></tr>
+              <tr><th>Translation</th><td><span class="scope-state available">Available</span> Scene-batched Ollama or offline Argos packages</td><td>Ollama needs an installed model and network consent; Argos needs installed language packages</td></tr>
               <tr><th>Synchronization</th><td><span class="scope-state available">Available</span> Reference offset and rate, plus coarse audio activity matching</td><td>Audio matching estimates one global offset and can reject weak evidence</td></tr>
               <tr><th>Packaging</th><td><span class="scope-state available">Available</span> Selectable MKV, MP4, M4V, and MOV tracks; checked hard-sub output</td><td>FFmpeg is required; hard-sub styling needs libass</td></tr>
               <tr><th>Review</th><td><span class="scope-state available">Available</span> Local video and SRT editor with search, issue checks, and RTL input</td><td>The loopback editor writes SRT and does not yet show a waveform</td></tr>
@@ -439,14 +439,22 @@
             <article><span>04</span><h3>Decode</h3><p>FFmpeg decodes a requested sample of the finished audio and video.</p></article>
           </div>
           <div class="manifest-card">
-            <div class="window-bar"><span>film.fa.lingomux.json</span><span>schema 3</span></div>
+            <div class="window-bar"><span>film.fa.lingomux.json</span><span>schema 4</span></div>
             <pre><code>{
+  <span class="json-key">"schema_version"</span>: <span class="json-string">"4"</span>,
+  <span class="json-key">"created_at"</span>: <span class="json-string">"2026-07-20T12:00:00Z"</span>,
+  <span class="json-key">"operation"</span>: <span class="json-string">"run"</span>,
   <span class="json-key">"status"</span>: <span class="json-string">"complete"</span>,
-  <span class="json-key">"source_kind"</span>: <span class="json-string">"embedded-text"</span>,
-  <span class="json-key">"source_stream_index"</span>: 2,
-  <span class="json-key">"target_language"</span>: <span class="json-string">"fa"</span>,
-  <span class="json-key">"translation_error_count"</span>: 0,
-  <span class="json-key">"lint_error_count"</span>: 0
+  <span class="json-key">"path_privacy_mode"</span>: <span class="json-string">"relative"</span>,
+  <span class="json-key">"stages"</span>: [{
+    <span class="json-key">"stage"</span>: <span class="json-string">"verify"</span>,
+    <span class="json-key">"state"</span>: <span class="json-string">"completed"</span>,
+    <span class="json-key">"evidence"</span>: [{
+      <span class="json-key">"code"</span>: <span class="json-string">"container-verified"</span>,
+      <span class="json-key">"source"</span>: <span class="json-string">"ffprobe"</span>,
+      <span class="json-key">"summary"</span>: <span class="json-string">"Output streams verified"</span>
+    }]
+  }]
 }</code></pre>
             <p>The manifest stores hashes and provider metadata, not subtitle text, glossary contents, request bodies, or credentials.</p>
           </div>
@@ -487,12 +495,12 @@
 
       <section class="section cta-section" aria-labelledby="cta-title">
         <div class="cta-panel">
-          <p class="eyebrow">Private pre-alpha</p>
-          <h2 id="cta-title">Follow the public development snapshot.</h2>
-          <p>The implementation repository is private during pre-alpha development. This site reports the current commands, dependencies, and limits without offering public source access.</p>
+          <p class="eyebrow">Public pre-alpha</p>
+          <h2 id="cta-title">Read the source. Try the current snapshot.</h2>
+          <p>The implementation, tests, examples, issue tracker, and design records are public. Keep source media backups and review generated subtitles before publication.</p>
           <div class="actions">
-            <a class="button button-primary" href="#cli">Review command examples</a>
-            <a class="button button-secondary" href="https://github.com/lingomux">View the organization</a>
+            <a class="button button-primary" href="https://github.com/lingomux/lingomux">View the source</a>
+            <a class="button button-secondary" href="https://github.com/lingomux/.github/blob/main/CONTRIBUTING.md">Read the contribution guide</a>
           </div>
         </div>
       </section>
@@ -507,6 +515,7 @@
         <p>Selectable translated subtitles with an inspectable media path.</p>
       </div>
       <div class="footer-links">
+        <a href="https://github.com/lingomux/lingomux">Source</a>
         <a href="https://github.com/lingomux">Organization</a>
         <a href="#roadmap">Project status</a>
         <a href="#mobile">Mobile control</a>

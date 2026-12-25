@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">LingoMux, selectable translated subtitles</title>
+  <desc id="description">LingoMux adds a missing subtitle language as a checked media track.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071410"/>
+      <stop offset="1" stop-color="#102b23"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#63d6ad" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#63d6ad" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.24"/>
+    </filter>
+    <style>
+      .text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      .brand { fill: #f3fbf8; font-size: 30px; font-weight: 800; letter-spacing: 0.2px; }
+      .eyebrow { fill: #63d6ad; font-size: 18px; font-weight: 800; letter-spacing: 2.8px; }
+      .headline { fill: #f3fbf8; font-size: 58px; font-weight: 760; }
+      .subhead { fill: #b7ccc4; font-size: 24px; font-weight: 520; }
+      .card { fill: #132c25; stroke: #2d5c4d; stroke-width: 2; }
+      .card-number { fill: #071410; font-size: 15px; font-weight: 850; }
+      .card-title { fill: #eff9f5; font-size: 22px; font-weight: 740; }
+      .card-copy { fill: #a9beb6; font-size: 16px; font-weight: 520; }
+      .footer { fill: #a9beb6; font-size: 17px; font-weight: 650; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1085" cy="75" r="300" fill="url(#glow)"/>
+  <circle cx="75" cy="615" r="250" fill="#0b372c" opacity="0.44"/>
+  <path d="M 0 565 C 220 520 400 625 620 566 S 1010 505 1200 550 V 630 H 0 Z" fill="#0a1e19" opacity="0.9"/>
+
+  <g class="text">
+    <g transform="translate(64 50)">
+      <rect width="48" height="48" rx="14" fill="#63d6ad"/>
+      <rect x="11" y="12" width="26" height="7" rx="3.5" fill="#071410"/>
+      <rect x="11" y="23" width="18" height="7" rx="3.5" fill="#071410"/>
+      <rect x="11" y="34" width="22" height="5" rx="2.5" fill="#071410" opacity="0.72"/>
+      <text x="64" y="34" class="brand">LingoMux</text>
+    </g>
+
+    <text x="64" y="154" class="eyebrow">SUBTITLE WORKFLOWS THAT STAY INSPECTABLE</text>
+    <text x="64" y="224" class="headline">Add the subtitle track</text>
+    <text x="64" y="292" class="headline">a video is missing.</text>
+    <text x="64" y="342" class="subhead">Find or create text. Check timing. Package and verify.</text>
+
+    <g transform="translate(64 390)" filter="url(#shadow)">
+      <rect class="card" width="326" height="126" rx="20"/>
+      <circle cx="36" cy="36" r="18" fill="#63d6ad"/>
+      <text x="36" y="41" text-anchor="middle" class="card-number">01</text>
+      <text x="66" y="43" class="card-title">Choose a source</text>
+      <text x="24" y="82" class="card-copy">Embedded text, local speech,</text>
+      <text x="24" y="106" class="card-copy">provider match, or bitmap OCR</text>
+    </g>
+
+    <g transform="translate(408 390)" filter="url(#shadow)">
+      <rect class="card" width="326" height="126" rx="20"/>
+      <circle cx="36" cy="36" r="18" fill="#63d6ad"/>
+      <text x="36" y="41" text-anchor="middle" class="card-number">02</text>
+      <text x="66" y="43" class="card-title">Check the subtitle</text>
+      <text x="24" y="82" class="card-copy">Cue identity, language, timing,</text>
+      <text x="24" y="106" class="card-copy">numbers, and glossary choices</text>
+    </g>
+
+    <g transform="translate(752 390)" filter="url(#shadow)">
+      <rect class="card" width="384" height="126" rx="20"/>
+      <circle cx="36" cy="36" r="18" fill="#63d6ad"/>
+      <text x="36" y="41" text-anchor="middle" class="card-number">03</text>
+      <text x="66" y="43" class="card-title">Package and verify</text>
+      <text x="24" y="82" class="card-copy">Create a selectable track or hard subtitles,</text>
+      <text x="24" y="106" class="card-copy">then reopen the finished media</text>
+    </g>
+
+    <circle cx="68" cy="584" r="5" fill="#63d6ad"/>
+    <text x="84" y="590" class="footer">Open source pre-alpha</text>
+    <circle cx="294" cy="584" r="5" fill="#63d6ad"/>
+    <text x="310" y="590" class="footer">Local first</text>
+    <circle cx="448" cy="584" r="5" fill="#63d6ad"/>
+    <text x="464" y="590" class="footer">Persian target profile</text>
+    <text x="1136" y="590" text-anchor="end" class="footer">lingomux.github.io</text>
+  </g>
+</svg>
